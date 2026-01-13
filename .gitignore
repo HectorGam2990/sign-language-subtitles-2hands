@@ -1,0 +1,15 @@
+# Created by venv; see https://docs.python.org/3/library/venv.html
+# Entornos virtuales
+.venv*
+venv*
+
+# Cache de Python
+__pycache__/
+*.pyc
+
+# Datos y modelos (no subir a GitHub)
+data/
+models/
+
+# Configuración de VS Code
+.vscode/
