@@ -1,5 +1,7 @@
 # Sign Language Subtitle Detector (2 Hands)
 
+![Demo](assets/demo.png)
+
 Detector de senas en tiempo real con camara. Usa MediaPipe Hands para extraer 21 landmarks por mano (126 features), entrena un modelo KNN, y genera subtitulos estables con logica de confirmacion y cooldown.
 
 Este repo tiene dos partes:
@@ -94,4 +96,3 @@ python tools/export_dataset.py
 - No detecta manos: revisa iluminacion, distancia y permisos de camara.
 - Web sin deteccion: confirma que `dataset/signs_2hands.json` exista y se haya subido.
 - Confianza baja: aumenta muestras por palabra y vuelve a exportar.
-
