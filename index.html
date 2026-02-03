@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subtitulos de Senas (2 manos)</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Detector de senas</p>
+          <h1>Subtitulos en vivo con 2 manos</h1>
+          <p class="lede">
+            Esta version corre 100% en el navegador. Necesitas una camara y un dataset
+            entrenado para tus senas.
+          </p>
+        </div>
+        <div class="card status">
+          <div>
+            <span class="label">Estado</span>
+            <span id="statusText" class="value">Cargando modelo...</span>
+          </div>
+          <div>
+            <span class="label">Dataset</span>
+            <span id="datasetText" class="value">No cargado</span>
+          </div>
+          <div>
+            <span class="label">Confianza</span>
+            <span id="confText" class="value">0.00</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card video">
+          <div class="video-wrap">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+          </div>
+          <div class="controls">
+            <button id="toggleCam" class="btn primary" type="button">Iniciar camara</button>
+            <button id="undoBtn" class="btn" type="button">Deshacer (U)</button>
+            <button id="resetBtn" class="btn" type="button">Reset (R)</button>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <div class="row">
+            <span class="label">Raw</span>
+            <span id="rawText" class="value">REST</span>
+          </div>
+          <div class="row">
+            <span class="label">Estable</span>
+            <span id="stableText" class="value">REST</span>
+          </div>
+          <div class="row">
+            <span class="label">Subtitulo</span>
+            <span id="subtitleText" class="value subtitle">---</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <label class="label" for="datasetFile">Cargar dataset (CSV)</label>
+            <input id="datasetFile" type="file" accept=".csv" />
+          </div>
+          <p class="hint">
+            Si no tienes un JSON pre-cargado, puedes subir tu
+            <code>data/signs_2hands.csv</code> y se entrenara en el navegador.
+          </p>
+          <p class="hint">
+            Atajos: <strong>U</strong> deshacer, <strong>R</strong> reset,
+            <strong>Enter</strong> imprimir frase en consola.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
